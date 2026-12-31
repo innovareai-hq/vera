@@ -10,7 +10,7 @@ const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!
 const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!
 const N8N_WEBHOOK_URL = Deno.env.get("N8N_WEBHOOK_URL")
 const SLACK_WEBHOOK_URL = Deno.env.get("SLACK_WEBHOOK_URL")
-const APP_BASE_URL = Deno.env.get("APP_BASE_URL") ?? "https://vera.innovareai.com"
+const APP_BASE_URL = (Deno.env.get("APP_BASE_URL") ?? "https://sona.innovareai.com").replace(/\/+$/, "")
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",

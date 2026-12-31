@@ -8,9 +8,12 @@ const GOOGLE_CLIENT_SECRET = Deno.env.get("GOOGLE_OAUTH_CLIENT_SECRET") ?? ""
 const ENCRYPTION_KEY = Deno.env.get("CLIENT_API_KEY_ENCRYPTION_KEY") ?? Deno.env.get("VAULT_ENC_KEY")
 const STATE_SECRET = Deno.env.get("GOOGLE_OAUTH_STATE_SECRET") ?? Deno.env.get("CLIENT_API_KEY_ENCRYPTION_KEY") ?? SUPABASE_SERVICE_ROLE_KEY
 const DEFAULT_REDIRECT_URI = `${SUPABASE_URL.replace(/\/+$/, "")}/functions/v1/google-oauth-callback`
-const DEFAULT_RETURN_URL = "https://vera.innovareai.com/settings?tab=integrations"
+const DEFAULT_RETURN_URL = "https://sona.innovareai.com/settings?tab=integrations"
 const DEFAULT_ALLOWED_RETURN_ORIGINS = [
+  "https://sona.innovareai.com",
   "https://vera.innovareai.com",
+  "http://localhost:3000",
+  "http://127.0.0.1:3000",
   "http://localhost:5173",
   "http://127.0.0.1:5173",
 ]
