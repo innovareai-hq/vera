@@ -731,6 +731,7 @@ export function ClientIntegrationsCard() {
   const { activeProject } = useProject()
   const activeProjectId = activeProject?.id ?? null
   const activeOrgId = activeProject?.org_id ?? null
+  const settingsPath = activeProject?.slug ? `/p/${encodeURIComponent(activeProject.slug)}/settings` : '/settings'
   const [rows, setRows] = useState<ClientIntegration[]>([])
   const [loading, setLoading] = useState(false)
   const [researchProfile, setResearchProfile] = useState<SharedResearchProfile | null>(null)
@@ -1110,7 +1111,7 @@ export function ClientIntegrationsCard() {
       const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY as string | undefined
       if (!supabaseUrl) throw new Error('Supabase URL is not configured.')
 
-      const returnUrl = new URL('/settings', window.location.origin)
+      const returnUrl = new URL(settingsPath, window.location.origin)
       returnUrl.searchParams.set('tab', 'integrations')
       returnUrl.searchParams.set('provider', selectedProvider)
       returnUrl.searchParams.set('project_id', activeProject.id)
@@ -1157,7 +1158,7 @@ export function ClientIntegrationsCard() {
       const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY as string | undefined
       if (!supabaseUrl) throw new Error('Supabase URL is not configured.')
 
-      const returnUrl = new URL('/settings', window.location.origin)
+      const returnUrl = new URL(settingsPath, window.location.origin)
       returnUrl.searchParams.set('tab', 'integrations')
       returnUrl.searchParams.set('provider', selectedProvider)
       returnUrl.searchParams.set('project_id', activeProject.id)
@@ -1204,7 +1205,7 @@ export function ClientIntegrationsCard() {
       const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY as string | undefined
       if (!supabaseUrl || !anonKey) throw new Error('Supabase connection settings are not configured.')
 
-      const returnUrl = new URL('/settings', window.location.origin)
+      const returnUrl = new URL(settingsPath, window.location.origin)
       returnUrl.searchParams.set('tab', 'integrations')
       returnUrl.searchParams.set('provider', 'linkedin')
       returnUrl.searchParams.set('scope', 'research')
@@ -1278,7 +1279,7 @@ export function ClientIntegrationsCard() {
       const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY as string | undefined
       if (!supabaseUrl || !anonKey) throw new Error('Supabase connection settings are not configured.')
 
-      const returnUrl = new URL('/settings', window.location.origin)
+      const returnUrl = new URL(settingsPath, window.location.origin)
       returnUrl.searchParams.set('tab', 'integrations')
       returnUrl.searchParams.set('provider', 'linkedin')
       returnUrl.searchParams.set('project_id', activeProject.id)

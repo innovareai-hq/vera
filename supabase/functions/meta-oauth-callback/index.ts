@@ -13,6 +13,8 @@ const DEFAULT_RETURN_URL = "https://sona.innovareai.com/settings?tab=integration
 const DEFAULT_ALLOWED_RETURN_ORIGINS = [
   "https://sona.innovareai.com",
   "https://vera.innovareai.com",
+  "http://localhost:3000",
+  "http://127.0.0.1:3000",
   "http://localhost:5173",
   "http://127.0.0.1:5173",
 ]
